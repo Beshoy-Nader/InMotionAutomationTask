@@ -1,0 +1,5 @@
+com\inmotionhosting\automation\pages\DomainSearchPage.class
+com\inmotionhosting\automation\utils\TestUtils.class
+com\inmotionhosting\automation\pages\WebHostingPage.class
+com\inmotionhosting\automation\pages\HomePage.class
+com\inmotionhosting\automation\pages\CartPage.class
