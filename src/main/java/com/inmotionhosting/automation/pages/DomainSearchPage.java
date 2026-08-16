@@ -25,7 +25,7 @@ public class DomainSearchPage {
     private static final long WAIT_TIMEOUT = 15;
 
     // Page Elements
-    @FindBy(id = "domain-search-input")
+    @FindBy(name = "domain_search_domain")
     private WebElement domainSearchInput;
 
     @FindBy(xpath = "//button[contains(text(), 'Search') or contains(@class, 'search-btn')]")
@@ -61,7 +61,7 @@ public class DomainSearchPage {
     private void waitForPageLoad() {
         logger.info("Waiting for Domain Search page to load...");
         try {
-            wait.until(ExpectedConditions.presenceOfElementLocated(By.id("domain-search-input")));
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.name("domain_search_domain")));
             logger.info("✓ Domain Search page loaded");
         } catch (Exception e) {
             logger.error("Timeout waiting for Domain Search page: " + e.getMessage());

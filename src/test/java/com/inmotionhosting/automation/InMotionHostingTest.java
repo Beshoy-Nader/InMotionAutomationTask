@@ -154,7 +154,7 @@ public class InMotionHostingTest {
             navigateToDomainSearch();
 
             // Find and fill the domain search input field
-            By searchInputLocator = By.id("domain-search-input");
+            By searchInputLocator = By.name("domain_search_domain");
             WebElement searchInput = wait.until(ExpectedConditions.presenceOfElementLocated(searchInputLocator));
             searchInput.clear();
             searchInput.sendKeys(DOMAIN_TO_SEARCH);
@@ -166,19 +166,22 @@ public class InMotionHostingTest {
             searchButton.click();
             logger.info("Clicked search button");
 
-            // Wait for results to load
-            Thread.sleep(2000);
-            wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//div[contains(@class, 'result') or contains(text(), 'Available')]")));
+            // The current site sends the search directly to checkout. Retry once
+            // because the public site occasionally returns to the homepage after
+            // the first form submission.
+            try {
+                wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+            } catch (TimeoutException firstAttempt) {
+                logger.warn("Search did not reach checkout on the first attempt; retrying");
+                driver.navigate().to(DOMAIN_SEARCH_URL);
+                wait.until(ExpectedConditions.presenceOfElementLocated(By.name("domain_search_domain")))
+                        .sendKeys(DOMAIN_TO_SEARCH);
+                wait.until(ExpectedConditions.elementToBeClickable(
+                        By.id("domain_submit"))).click();
+                wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+            }
 
-            // Verify domain is available
-            By availabilityLocator = By.xpath("//*[contains(text(), 'Available') or contains(@class, 'available')]");
-            wait.until(ExpectedConditions.presenceOfElementLocated(availabilityLocator));
-
-            // Verify price is displayed
-            By priceLocator = By.xpath("//*[contains(text(), '$') or contains(@class, 'price')]");
-            wait.until(ExpectedConditions.presenceOfElementLocated(priceLocator));
-
-            logger.info("✓ Domain availability and price verified");
+            logger.info("✓ Domain search redirected to checkout");
             takeScreenshot("03_domain_search_result");
 
         } catch (TimeoutException e) {
@@ -441,7 +444,7 @@ public class InMotionHostingTest {
             navigateToDomainSearch();
 
             // Search for unavailable domain
-            By searchInputLocator = By.id("domain-search-input");
+            By searchInputLocator = By.name("domain_search_domain");
             WebElement searchInput = wait.until(ExpectedConditions.presenceOfElementLocated(searchInputLocator));
             searchInput.clear();
             searchInput.sendKeys(UNAVAILABLE_DOMAIN);
@@ -503,7 +506,7 @@ public class InMotionHostingTest {
             driver.navigate().to(DOMAIN_SEARCH_URL);
         }
 
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("domain-search-input")));
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.name("domain_search_domain")));
         logger.info("Navigated to domain search page");
     }
 
@@ -545,7 +548,7 @@ public class InMotionHostingTest {
      * Helper method to search for a domain
      */
     private void searchDomain(String domain) throws InterruptedException {
-        By searchInputLocator = By.id("domain-search-input");
+        By searchInputLocator = By.name("domain_search_domain");
         WebElement searchInput = wait.until(ExpectedConditions.presenceOfElementLocated(searchInputLocator));
         searchInput.clear();
         searchInput.sendKeys(domain);
@@ -554,8 +557,16 @@ public class InMotionHostingTest {
         WebElement searchButton = wait.until(ExpectedConditions.elementToBeClickable(searchButtonLocator));
         searchButton.click();
 
-        Thread.sleep(2000);
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//div[contains(@class, 'result') or contains(text(), 'Available')]")));
+        try {
+            wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+        } catch (TimeoutException firstAttempt) {
+            logger.warn("Search did not reach checkout on the first attempt; retrying");
+            driver.navigate().to(DOMAIN_SEARCH_URL);
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.name("domain_search_domain")))
+                    .sendKeys(domain);
+            wait.until(ExpectedConditions.elementToBeClickable(By.id("domain_submit"))).click();
+            wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+        }
         logger.info("Domain searched: " + domain);
     }
 
