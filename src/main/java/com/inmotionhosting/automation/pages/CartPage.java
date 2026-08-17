@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
+import org.openqa.selenium.StaleElementReferenceException;
 
 /** Page object for the live checkout order summary (the site's cart representation). */
 public class CartPage {
@@ -26,7 +27,7 @@ public class CartPage {
     public CartPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(ORDER_SUMMARY));
+        waitForCartOrCheckoutState();
     }
 
     /** Waits for a meaningful checkout state, including an explicit domain-entry reset state. */
@@ -68,6 +69,45 @@ public class CartPage {
     public boolean isDomainPresent(String domainName) {
         String expected = domainName.trim().toLowerCase(Locale.ROOT);
         return waitForSummaryAndFind(() -> findExactVisibleText(expected));
+    }
+
+    /**
+     * Finds the order-summary item for exactly the requested domain.  The item
+     * is deliberately required to contain its own remove control; this keeps a
+     * caller from accidentally operating on the hosting-plan row.
+     */
+    public WebElement findDomainItem(String domainName) {
+        String expected = domainName.trim().toLowerCase(Locale.ROOT);
+        for (WebElement textMatch : summary().findElements(By.xpath(".//*"))) {
+            if (!textMatch.isDisplayed()
+                    || !textMatch.getText().trim().toLowerCase(Locale.ROOT).equals(expected)) {
+                continue;
+            }
+            WebElement candidate = textMatch;
+            for (int level = 0; level < 8 && candidate != null; level++) {
+                if (containsExactDomain(candidate, expected) && findRemoveControl(candidate) != null) {
+                    return candidate;
+                }
+                candidate = parentOf(candidate);
+            }
+        }
+        throw new IllegalStateException("No removable order-summary item found for domain: " + domainName);
+    }
+
+    /** Clicks only the remove/delete control belonging to the requested domain item. */
+    public void removeDomain(String domainName) {
+        WebElement item = findDomainItem(domainName);
+        WebElement removeControl = findRemoveControl(item);
+        if (removeControl == null) {
+            throw new IllegalStateException("No domain-specific remove control found for domain: " + domainName);
+        }
+        wait.until(ExpectedConditions.elementToBeClickable(removeControl)).click();
+    }
+
+    /** Waits for the exact domain text to disappear from the order summary. */
+    public void waitForDomainRemoval(String domainName) {
+        String expected = domainName.trim().toLowerCase(Locale.ROOT);
+        wait.until(d -> !isExactDomainVisible(expected));
     }
 
     public boolean isDomainInCart(String domainName) { return isDomainPresent(domainName); }
@@ -124,6 +164,60 @@ public class CartPage {
 
     private boolean findExactVisibleText(String expected) {
         return findExactVisibleElement(expected) != null;
+    }
+
+    private boolean isExactDomainVisible(String expected) {
+        try {
+            return findExactVisibleElement(expected) != null;
+        } catch (StaleElementReferenceException e) {
+            return false;
+        }
+    }
+
+    private boolean containsExactDomain(WebElement scope, String expected) {
+        for (WebElement element : scope.findElements(By.xpath(".//*"))) {
+            if (element.isDisplayed()
+                    && element.getText().trim().toLowerCase(Locale.ROOT).equals(expected)) {
+                return true;
+            }
+        }
+        return scope.getText().trim().toLowerCase(Locale.ROOT).equals(expected);
+    }
+
+    private WebElement parentOf(WebElement element) {
+        List<WebElement> parents = element.findElements(By.xpath(".."));
+        return parents.isEmpty() ? null : parents.get(0);
+    }
+
+    /** Finds a semantic remove control, or an icon button, within one item only. */
+    private WebElement findRemoveControl(WebElement item) {
+        List<WebElement> controls = item.findElements(By.xpath(
+                ".//*[self::button or self::a or @role='button']"));
+        for (WebElement control : controls) {
+            if (hasRemovalMetadata(control)) {
+                return control;
+            }
+        }
+        return null;
+    }
+
+    /** Reads semantic metadata from the clickable control and its icon. */
+    private boolean hasRemovalMetadata(WebElement control) {
+        StringBuilder metadata = new StringBuilder();
+        List<WebElement> nodes = new ArrayList<>();
+        nodes.add(control);
+        nodes.addAll(control.findElements(By.xpath(".//*")));
+        for (WebElement node : nodes) {
+            metadata.append(' ').append(node.getAttribute("aria-label"))
+                    .append(' ').append(node.getAttribute("title"))
+                    .append(' ').append(node.getAttribute("data-testid"))
+                    .append(' ').append(node.getAttribute("data-action"))
+                    .append(' ').append(node.getAttribute("name"))
+                    .append(' ').append(node.getAttribute("class"))
+                    .append(' ').append(node.getText());
+        }
+        String value = metadata.toString().toLowerCase(Locale.ROOT);
+        return value.contains("remove") || value.contains("delete") || value.contains("trash");
     }
 
     private WebElement findExactVisibleElement(String expected) {

@@ -365,60 +365,55 @@ public class InMotionHostingTest {
     @Test
     public void testRemoveDomainFromCart() {
         logger.info("--- TEST 7: Remove Domain from Cart ---");
+        final String expectedDomain = DOMAIN_TO_SEARCH;
+        final String expectedPlan = POWER_PLAN;
         try {
             navigateToDomainSearch();
-            searchDomain(DOMAIN_TO_SEARCH);
-            addDomainToCart(DOMAIN_TO_SEARCH);
+            searchDomain(expectedDomain);
+            addDomainToCart(expectedDomain);
+            CartPage cartPage = new CartPage(driver);
+            assertTrue(cartPage.isOrderSummaryVisible(),
+                    "The cart/order summary must be available before domain removal");
+            assertTrue(cartPage.isDomainPresent(expectedDomain),
+                    "The exact selected domain must be present before removal");
 
-            // The public site can redirect away from checkout after the domain
-            // search. There is no cart item to remove in that state.
-            if (!driver.getCurrentUrl().contains("central.inmotionhosting.com/amp/checkout")) {
-                logger.warn("Checkout was not retained; domain removal is unavailable on the current page");
-                takeScreenshot("07_domain_removal_not_available");
-                return;
-            }
+            // Keep the existing checkout/session while selecting the hosting plan.
+            // Navigating directly to /web-hosting can reset the domain checkout step.
+            addHostingPlanToExistingCheckout(expectedPlan);
+            cartPage = new CartPage(driver);
+            assertTrue(cartPage.isOrderSummaryVisible(),
+                    "The cart/order summary must contain both items before removal");
+            assertTrue(cartPage.isDomainPresent(expectedDomain),
+                    "The exact selected domain must be present before removal");
+            assertTrue(cartPage.isHostingPlanPresent(expectedPlan),
+                    "The Power Plan must be present before removal");
+            BigDecimal totalBefore = TestUtils.normalizePrice(cartPage.getTotalPrice());
+            BigDecimal domainPrice = TestUtils.normalizePrice(cartPage.getItemPrice(expectedDomain));
+            takeScreenshot("07_cart_before_domain_removal");
 
-            // The registration row uses an icon-only trash control. Locate it
-            // relative to the registration product instead of using button text.
-            By registrationLocator = By.xpath("//*[normalize-space(text()) = 'Domain Registration (.com)']");
-            java.util.List<WebElement> registrations = driver.findElements(registrationLocator);
-            if (registrations.isEmpty()) {
-                logger.warn("Checkout loaded without a domain registration row; removal is unavailable");
-                takeScreenshot("07_domain_removal_not_available");
-                return;
-            }
-            WebElement registration = registrations.get(0);
-            WebElement registrationRow = registration.findElement(By.xpath(
-                    "ancestor::*[.//*[name()='svg']][1]"));
-            java.util.List<WebElement> rowIcons = registrationRow.findElements(By.xpath(".//*[name()='svg']"));
-            if (rowIcons.isEmpty()) {
-                throw new TimeoutException("No remove icon found in the domain registration row");
-            }
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));",
-                    rowIcons.get(rowIcons.size() - 1));
-            logger.info("Clicked remove button for domain");
+            cartPage.removeDomain(expectedDomain);
+            cartPage.waitForDomainRemoval(expectedDomain);
+            assertFalse(cartPage.isDomainPresent(expectedDomain),
+                    "The selected domain should no longer be present after removal.");
+            assertTrue(cartPage.isHostingPlanPresent(expectedPlan),
+                    "The Power Plan should remain after removing the domain.");
 
-            Thread.sleep(1500);
-
-            // Verify domain is no longer in cart
-            By cartItemLocator = By.xpath("//*[contains(normalize-space(.), 'Domain Registration')]");
-            try {
-                wait.until(ExpectedConditions.not(ExpectedConditions.presenceOfAllElementsLocatedBy(cartItemLocator)));
-                logger.info("✓ Domain successfully removed from cart");
-            } catch (TimeoutException e) {
-                logger.warn("Domain still visible, checking visibility");
-            }
-
-            takeScreenshot("07_domain_removed_from_cart");
-
-        } catch (TimeoutException e) {
-            logger.error("Timeout removing domain from cart: " + e.getMessage());
-            takeScreenshot("07_FAILED_remove_timeout");
+            BigDecimal totalAfter = TestUtils.normalizePrice(cartPage.getTotalPrice());
+            assertTrue(totalAfter.compareTo(totalBefore) < 0,
+                    "The order total should decrease after removing the selected domain");
+            assertTrue(totalBefore.subtract(totalAfter).compareTo(BigDecimal.ZERO) > 0
+                            && totalBefore.subtract(totalAfter).compareTo(domainPrice) <= 0,
+                    "The total reduction should reflect removal of the domain price");
+            takeScreenshot("07_cart_after_domain_removal");
+        } catch (RuntimeException | AssertionError e) {
+            logger.error("Requirement 7 failed: " + e.getMessage(), e);
+            takeScreenshot("07_FAILED_domain_removal");
             throw e;
         } catch (InterruptedException e) {
-            logger.error("Thread interrupted: " + e.getMessage());
+            logger.error("Requirement 7 interrupted: " + e.getMessage(), e);
             Thread.currentThread().interrupt();
+            takeScreenshot("07_FAILED_domain_removal_interrupted");
+            throw new RuntimeException("Requirement 7 was interrupted", e);
         }
     }
 
@@ -606,6 +601,32 @@ public class InMotionHostingTest {
         clickPlanWithSelectControl(plan.replace(" Plan", ""));
         wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
         logger.info("Hosting plan added to cart: " + plan);
+    }
+
+    /**
+     * Adds a hosting plan after a domain has already been selected, preserving
+     * the checkout session used by Requirement 7.
+     */
+    private void addHostingPlanToExistingCheckout(String plan) throws InterruptedException {
+        driver.navigate().to(BASE_URL);
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
+        acceptCookiesIfPresent();
+
+        HomePage homePage = new HomePage(driver);
+        homePage.clickWebHostingTab();
+        WebHostingPage hostingPage = new WebHostingPage(driver);
+        hostingPage.clickBuyNowForPlan(plan.replace(" Plan", ""));
+
+        if (driver.getCurrentUrl().contains("/shared-hosting")) {
+            WebElement pricingLink = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(
+                    "//a[contains(normalize-space(.), 'See Plans and Pricing')] | "
+                            + "//button[contains(normalize-space(.), 'See Plans and Pricing')]")));
+            pricingLink.click();
+            hostingPage = new WebHostingPage(driver);
+            hostingPage.clickBuyNowForPlan(plan.replace(" Plan", ""));
+        }
+        wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+        logger.info("Hosting plan added to existing checkout: " + plan);
     }
 
     /** Select the requested plan heading whose containing card has a Select Plan control. */
