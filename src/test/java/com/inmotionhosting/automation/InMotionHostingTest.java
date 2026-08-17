@@ -298,25 +298,55 @@ public class InMotionHostingTest {
             searchDomain(DOMAIN_TO_SEARCH);
             addDomainToCart(DOMAIN_TO_SEARCH);
 
+            String expectedPlan = POWER_PLAN;
+            CartPage cartPage = new CartPage(driver);
+            assertTrue(cartPage.isDomainPresent(DOMAIN_TO_SEARCH),
+                    "Selected domain must be present before refresh");
+            driver.navigate().to(BASE_URL);
+            HomePage homePage = new HomePage(driver);
+            homePage.clickWebHostingTab();
+            WebHostingPage hostingPage = new WebHostingPage(driver);
+            hostingPage.clickBuyNowForPowerPlan();
+            if (driver.getCurrentUrl().contains("/shared-hosting")) {
+                WebElement pricingLink = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(
+                        "//a[contains(normalize-space(.), 'See Plans and Pricing')] | "
+                                + "//button[contains(normalize-space(.), 'See Plans and Pricing')]")));
+                pricingLink.click();
+                hostingPage = new WebHostingPage(driver);
+                hostingPage.clickBuyNowForPowerPlan();
+            }
+            cartPage = new CartPage(driver);
+            String expectedDomain = cartPage.getDomainName();
+            assertEquals(DOMAIN_TO_SEARCH, expectedDomain,
+                    "The cart must contain the exact selected domain before refresh");
+            assertTrue(cartPage.isHostingPlanPresent(expectedPlan),
+                    "Power Plan must be present before refresh");
+            BigDecimal domainPriceBefore = TestUtils.normalizePrice(cartPage.getItemPrice(expectedDomain));
+            BigDecimal hostingPriceBefore = TestUtils.normalizePrice(cartPage.getHostingPlanPrice(expectedPlan));
+            BigDecimal totalBefore = TestUtils.normalizePrice(cartPage.getTotalPrice());
+            takeScreenshot("06_cart_before_refresh");
+
             logger.info("Refreshing cart page...");
             driver.navigate().refresh();
-            Thread.sleep(2000);
-
-            // The current checkout resets to the domain step after refresh.
-            By cartItemLocator = By.xpath("//*[contains(text(), '" + DOMAIN_TO_SEARCH + "')]");
-            By domainEntryLocator = By.xpath("//input[@type='text' or not(@type)]");
-            wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
-            boolean domainStillPresent = !driver.findElements(cartItemLocator).isEmpty();
-            boolean domainEntryShown = !driver.findElements(domainEntryLocator).isEmpty();
-            assertTrue(domainStillPresent || domainEntryShown,
-                    "Refresh should preserve checkout state or show the domain entry step");
+            cartPage.waitForCartOrCheckoutState();
+            assertTrue(cartPage.isOrderSummaryVisible(),
+                    "Cart persistence failed: refresh returned to the domain-entry state");
+            assertTrue(cartPage.isDomainPresent(expectedDomain),
+                    "Cart persistence failed: the selected domain was not present after page refresh");
+            assertTrue(cartPage.isHostingPlanPresent(expectedPlan),
+                    "Cart persistence failed: the Power Plan was not present after page refresh");
+            BigDecimal domainPriceAfter = TestUtils.normalizePrice(cartPage.getItemPrice(expectedDomain));
+            BigDecimal hostingPriceAfter = TestUtils.normalizePrice(cartPage.getHostingPlanPrice(expectedPlan));
+            BigDecimal totalAfter = TestUtils.normalizePrice(cartPage.getTotalPrice());
+            assertEquals(0, domainPriceBefore.compareTo(domainPriceAfter),
+                    "Domain price changed after page refresh");
+            assertEquals(0, hostingPriceBefore.compareTo(hostingPriceAfter),
+                    "Hosting plan price changed after page refresh");
+            assertEquals(0, totalBefore.compareTo(totalAfter),
+                    "Cart total changed after page refresh");
 
             logger.info("✓ Cart items persisted after page refresh");
-            if (domainStillPresent) {
-                logger.info("Cart item persisted after page refresh");
-            } else {
-                logger.warn("Checkout reset to the domain entry step after refresh");
-            }
+            logger.info("Cart domain, Power Plan, and prices persisted after page refresh");
             takeScreenshot("06_cart_persisted_after_refresh");
 
         } catch (TimeoutException e) {

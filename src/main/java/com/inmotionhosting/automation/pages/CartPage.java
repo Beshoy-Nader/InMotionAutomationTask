@@ -9,18 +9,42 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /** Page object for the live checkout order summary (the site's cart representation). */
 public class CartPage {
+    private static final By ORDER_SUMMARY = By.xpath(
+            "//*[self::h1 or self::h2 or self::h3][normalize-space(.)='Order Summary']");
+    private static final By DOMAIN_ENTRY = By.xpath(
+            "//input[@name='domain_search_domain' or contains(translate(@placeholder, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'domain')]");
+    private static final Pattern DOMAIN_PATTERN = Pattern.compile(
+            "(?i)^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$");
     private final WebDriver driver;
     private final WebDriverWait wait;
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
-                "//*[self::h1 or self::h2 or self::h3][normalize-space(.)='Order Summary']")));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ORDER_SUMMARY));
     }
+
+    /** Waits for a meaningful checkout state, including an explicit domain-entry reset state. */
+    public void waitForCartOrCheckoutState() {
+        wait.until(d -> isVisible(ORDER_SUMMARY) || isVisible(DOMAIN_ENTRY));
+    }
+
+    public boolean isOrderSummaryVisible() { return isVisible(ORDER_SUMMARY); }
+
+    public String getDomainName() {
+        for (WebElement element : summary().findElements(By.xpath(".//*"))) {
+            String text = element.getText().trim();
+            if (element.isDisplayed() && DOMAIN_PATTERN.matcher(text).matches()) return text;
+        }
+        throw new IllegalStateException("Order summary does not expose a domain name");
+    }
+
+    public String getHostingPlanPrice(String planName) { return getItemPrice(planName); }
 
     private WebElement summary() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
@@ -28,17 +52,28 @@ public class CartPage {
                         + "/ancestor::*[.//*[normalize-space(.)='Total']][1]")));
     }
 
+    private boolean waitForSummaryAndFind(Supplier<Boolean> condition) {
+        try {
+            wait.until(d -> isVisible(ORDER_SUMMARY));
+            return wait.until(d -> condition.get());
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
+    }
+
+    private boolean isVisible(By locator) {
+        return driver.findElements(locator).stream().anyMatch(WebElement::isDisplayed);
+    }
+
     public boolean isDomainPresent(String domainName) {
         String expected = domainName.trim().toLowerCase(Locale.ROOT);
-        wait.until(d -> findExactVisibleText(expected));
-        return true;
+        return waitForSummaryAndFind(() -> findExactVisibleText(expected));
     }
 
     public boolean isDomainInCart(String domainName) { return isDomainPresent(domainName); }
 
     public boolean isHostingPlanPresent(String planName) {
-        wait.until(d -> findPlanItem(planName) != null);
-        return true;
+        return waitForSummaryAndFind(() -> findPlanItem(planName) != null);
     }
 
     public boolean isHostingPlanInCart(String planName) { return isHostingPlanPresent(planName); }
