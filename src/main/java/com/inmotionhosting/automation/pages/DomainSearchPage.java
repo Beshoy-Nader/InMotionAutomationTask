@@ -13,6 +13,7 @@ import java.util.regex.Pattern;
 public class DomainSearchPage {
     private static final long WAIT_TIMEOUT = 15;
     private static final Pattern PRICE_PATTERN = Pattern.compile(".*\\$\\s*\\d.*", Pattern.DOTALL);
+    private static final Pattern PRICE_VALUE_PATTERN = Pattern.compile("\\$\\s*\\d[\\d,]*(?:\\.\\d{1,2})?");
     private final WebDriver driver;
     private final WebDriverWait wait;
     private String lastSearchedDomain;
@@ -39,8 +40,25 @@ public class DomainSearchPage {
         lastSearchedDomain = domainName;
         enterDomainName(domainName);
         clickSearchButton();
-        wait.until(driver -> !findDomainElements(domainName).isEmpty()
-                || driver.getCurrentUrl().contains("central.inmotionhosting.com/amp/checkout"));
+        wait.until(driver -> hasVisibleDomainText(domainName)
+                || isVisibleUnavailableResult()
+                || (driver.getCurrentUrl().contains("central.inmotionhosting.com/amp/checkout")
+                        && hasVisibleDomainText(domainName)));
+    }
+
+    /** Input echo is not a search result; require visible rendered domain text. */
+    private boolean hasVisibleDomainText(String domainName) {
+        return driver.findElements(By.xpath("//*[normalize-space(.)='" + domainName + "']")).stream()
+                .anyMatch(WebElement::isDisplayed);
+    }
+
+    private boolean isVisibleUnavailableResult() {
+        return driver.findElements(By.xpath(
+                "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
+                        + "'abcdefghijklmnopqrstuvwxyz'), 'unavailable') "
+                        + "or contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
+                        + "'abcdefghijklmnopqrstuvwxyz'), 'taken')]")).stream()
+                .anyMatch(WebElement::isDisplayed);
     }
 
     private List<WebElement> findDomainElements(String domainName) {
@@ -115,20 +133,33 @@ public class DomainSearchPage {
 
     /** Finds the price within the nearest ancestor scope containing the selected domain. */
     public String getPriceAssociatedWithDomain(String domainName) {
-        WebElement domain = wait.until(driver -> {
-            List<WebElement> matches = findDomainElements(domainName);
-            return matches.isEmpty() ? null : matches.get(0);
-        });
-        List<WebElement> scopes = domain.findElements(By.xpath(
-                "ancestor::*[.//*[contains(normalize-space(.), '$')]][1]"));
-        for (WebElement scope : scopes) {
-            for (WebElement candidate : scope.findElements(By.xpath(
-                    ".//*[contains(normalize-space(.), '$')]"))) {
-                String text = candidate.getText().trim();
-                if (PRICE_PATTERN.matcher(text).matches()) return text;
+        return wait.until(driver -> {
+            for (WebElement domain : findDomainElements(domainName)) {
+                if (!domain.isDisplayed()) continue;
+                WebElement scope = domain;
+                for (int level = 0; level < 8 && scope != null; level++) {
+                    String scopeText = scope.getText().trim();
+                    if (PRICE_PATTERN.matcher(scopeText).matches()) return extractPrice(scopeText);
+                    for (WebElement candidate : scope.findElements(By.xpath(
+                            ".//*[contains(normalize-space(.), '$')]"))) {
+                        String text = candidate.getText().trim();
+                        if (PRICE_PATTERN.matcher(text).matches()) return extractPrice(text);
+                    }
+                    List<WebElement> parents = scope.findElements(By.xpath(".."));
+                    scope = parents.isEmpty() ? null : parents.get(0);
+                }
             }
+            return null;
+        });
+    }
+
+    private String extractPrice(String text) {
+        java.util.regex.Matcher price = PRICE_VALUE_PATTERN.matcher(text);
+        if (price.find()) return price.group();
+        for (String line : text.split("\\R")) {
+            if (PRICE_PATTERN.matcher(line.trim()).matches()) return line.trim();
         }
-        throw new IllegalStateException("No price found for domain: " + domainName);
+        return text;
     }
 
     /** Clicks the add control scoped to the selected domain result. */

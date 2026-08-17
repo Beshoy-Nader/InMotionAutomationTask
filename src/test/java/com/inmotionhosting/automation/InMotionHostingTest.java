@@ -585,9 +585,33 @@ public class InMotionHostingTest {
      * Helper method to add domain to cart
      */
     private void addDomainToCart(String domain) throws InterruptedException {
-        // Searching an available domain redirects directly to checkout and adds
-        // it to the order summary on the current InMotion Hosting site.
+        // The live flow may redirect to checkout's domain step before the
+        // domain is actually submitted. The input echo alone is not success.
         wait.until(ExpectedConditions.urlContains("central.inmotionhosting.com/amp/checkout"));
+
+        // Checkout renders its order summary asynchronously, so the domain text
+        // must be waited for rather than probed once.
+        By renderedDomain = By.xpath("//*[normalize-space(.)='" + domain + "']");
+        boolean domainRendered;
+        try {
+            domainRendered = wait.until(
+                    d -> d.findElements(renderedDomain).stream().anyMatch(WebElement::isDisplayed));
+        } catch (TimeoutException notRenderedYet) {
+            domainRendered = false;
+        }
+        if (!domainRendered) {
+            By checkoutSearch = By.xpath(
+                    "//button[contains(normalize-space(.), 'Search Domains') or contains(normalize-space(.), 'Search')]"
+                            + " | //a[contains(normalize-space(.), 'Search Domains') or contains(normalize-space(.), 'Search')]");
+            wait.until(ExpectedConditions.elementToBeClickable(checkoutSearch)).click();
+            wait.until(d -> d.findElements(renderedDomain).stream().anyMatch(WebElement::isDisplayed));
+        }
+
+        CartPage cartPage = new CartPage(driver);
+        assertTrue(cartPage.isOrderSummaryVisible(),
+                "Checkout must expose an order summary after submitting the domain");
+        assertTrue(cartPage.isDomainPresent(domain),
+                "The exact selected domain must be present in the order summary");
         logger.info("Domain added to cart: " + domain);
     }
 

@@ -15,8 +15,9 @@ import org.openqa.selenium.StaleElementReferenceException;
 
 /** Page object for the live checkout order summary (the site's cart representation). */
 public class CartPage {
+    // The live checkout renders this label as a non-heading element.
     private static final By ORDER_SUMMARY = By.xpath(
-            "//*[self::h1 or self::h2 or self::h3][normalize-space(.)='Order Summary']");
+            "//*[normalize-space(.)='Order Summary']");
     private static final By DOMAIN_ENTRY = By.xpath(
             "//input[@name='domain_search_domain' or contains(translate(@placeholder, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'domain')]");
     private static final Pattern DOMAIN_PATTERN = Pattern.compile(
