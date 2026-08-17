@@ -564,3 +564,415 @@ Driver info: driver.version: unknown
 2026-08-17 12:03:23.215 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
 2026-08-17 12:03:23.215 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
 
+2026-08-17 15:40:51.905 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:40:55.748 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:40:55.752 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 6: Validate Cart Persistence After Page Refresh ---
+2026-08-17 15:41:01.397 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:41:04.541 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:41:13.677 [main] INFO  c.i.automation.InMotionHostingTest - Domain searched: myautomationtest123.com
+2026-08-17 15:41:13.828 [main] INFO  c.i.automation.InMotionHostingTest - Domain added to cart: myautomationtest123.com
+2026-08-17 15:41:28.849 [main] ERROR c.i.automation.InMotionHostingTest - Timeout verifying cart persistence: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013df750@6fd12c5 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64192}, goog:processID: 25200, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64192/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ff122242de3dad92d3e85a09a0761d82
+2026-08-17 15:41:29.080 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-41-29_06_FAILED_persistence_timeout.png
+2026-08-17 15:41:29.089 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:41:29.449 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:41:29.450 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:41:29.599 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:41:31.286 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:41:31.290 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 7: Remove Domain from Cart ---
+2026-08-17 15:41:36.263 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:41:39.082 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:41:45.374 [main] INFO  c.i.automation.InMotionHostingTest - Domain searched: myautomationtest123.com
+2026-08-17 15:41:45.391 [main] INFO  c.i.automation.InMotionHostingTest - Domain added to cart: myautomationtest123.com
+2026-08-17 15:42:00.579 [main] ERROR c.i.automation.InMotionHostingTest - Requirement 7 failed: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013df750@697173d9 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64355}, goog:processID: 27704, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64355/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ff51876b19c235c66a02cb96e91205ed
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013df750@697173d9 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64355}, goog:processID: 27704, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64355/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ff51876b19c235c66a02cb96e91205ed
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at com.inmotionhosting.automation.pages.CartPage.waitForCartOrCheckoutState(CartPage.java:35)
+	at com.inmotionhosting.automation.pages.CartPage.<init>(CartPage.java:30)
+	at com.inmotionhosting.automation.InMotionHostingTest.testRemoveDomainFromCart(InMotionHostingTest.java:374)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:107)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:88)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:67)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:52)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:53)
+	at com.intellij.junit5.JUnit5TestRunnerHelper.execute(JUnit5TestRunnerHelper.java:134)
+	at com.intellij.junit5.JUnit5IdeaTestRunner.startRunnerWithArgs(JUnit5IdeaTestRunner.java:70)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:226)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:62)
+2026-08-17 15:42:00.777 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-42-00_07_FAILED_domain_removal.png
+2026-08-17 15:42:00.778 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:42:01.104 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:42:01.105 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:42:01.123 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:42:02.923 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:42:02.924 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 8: Update Hosting Plan in Cart ---
+2026-08-17 15:42:05.631 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to Shared Hosting page
+2026-08-17 15:42:16.618 [main] INFO  c.i.automation.InMotionHostingTest - Hosting plan updated to Launch Plan
+2026-08-17 15:42:16.619 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Hosting plan updated in cart
+2026-08-17 15:42:16.819 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-42-16_08_hosting_plan_updated.png
+2026-08-17 15:42:16.820 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:42:17.107 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:42:17.108 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:42:17.116 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:42:18.887 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:42:18.888 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 4: Add Domain to Cart ---
+2026-08-17 15:42:23.832 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:42:26.386 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:42:38.950 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:42:39.292 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:42:39.292 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:42:39.308 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:42:40.573 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:42:40.574 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 3: Search for Domain: myautomationtest123.com ---
+2026-08-17 15:42:44.831 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:42:48.018 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:43:11.394 [main] ERROR c.i.automation.InMotionHostingTest - Timeout during domain search: Expected condition failed: waiting for com.inmotionhosting.automation.pages.DomainSearchPage$$Lambda$1142/0x000000080140ca50@64021427 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64753}, goog:processID: 7784, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64753/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 34cbe888853b6bac4e4f7a16eabe5088
+2026-08-17 15:43:11.897 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-43-11_03_FAILED_search_timeout.png
+2026-08-17 15:43:11.898 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:43:12.192 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:43:12.192 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:43:12.204 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:43:13.995 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:43:13.996 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 1: Open Website and Verify Page Title ---
+2026-08-17 15:43:19.538 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:43:19.666 [main] INFO  c.i.automation.InMotionHostingTest - Page Title: Best Web Hosting, VPS, Dedicated Servers for Business 2026 | InMotion Hosting
+2026-08-17 15:43:19.715 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Domain navigation entry found in top menu
+2026-08-17 15:43:20.312 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-43-20_01_homepage_loaded.png
+2026-08-17 15:43:20.313 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:43:20.567 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:43:20.567 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:43:20.576 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:43:22.271 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:43:22.273 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 2: Navigate to Domain Search Page ---
+2026-08-17 15:43:27.511 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:43:30.152 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:43:30.152 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Domain search page loaded successfully
+2026-08-17 15:43:30.533 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-43-30_02_domain_search_page_loaded.png
+2026-08-17 15:43:30.534 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:43:30.784 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:43:30.784 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:43:30.791 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:43:32.482 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:43:32.484 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 5: Add Hosting Plan (Power Plan) to Cart ---
+2026-08-17 15:43:39.619 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:43:42.398 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:43:49.396 [main] INFO  c.i.automation.InMotionHostingTest - Domain searched: myautomationtest123.com
+2026-08-17 15:43:49.656 [main] INFO  c.i.automation.InMotionHostingTest - Domain added to cart: myautomationtest123.com
+2026-08-17 15:44:04.792 [main] ERROR c.i.automation.InMotionHostingTest - Timeout adding hosting plan to cart: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013df750@9205c0a (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65080}, goog:processID: 16584, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65080/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: fbfb7f44905f749f244b1d449e09a7ad
+2026-08-17 15:44:05.246 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-44-05_05_FAILED_hosting_plan_timeout.png
+2026-08-17 15:44:05.246 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:44:05.572 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:44:05.573 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:44:05.586 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:44:07.176 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:44:07.177 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 9: Validate Invalid Domain Search ---
+2026-08-17 15:44:11.331 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:44:14.445 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:44:14.875 [main] INFO  c.i.automation.InMotionHostingTest - Entered unavailable domain: google.com
+2026-08-17 15:44:20.647 [main] INFO  c.i.automation.InMotionHostingTest - Clicked search button
+2026-08-17 15:44:25.412 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Unavailable domain message verified
+2026-08-17 15:44:26.208 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-44-26_09_unavailable_domain_result.png
+2026-08-17 15:44:26.209 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:44:26.513 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:44:26.513 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:54:28.000 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:54:29.867 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:54:29.871 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 6: Validate Cart Persistence After Page Refresh ---
+2026-08-17 15:54:35.569 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:54:41.192 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:55:07.778 [main] INFO  c.i.automation.InMotionHostingTest - Domain searched: myautomationtest123.com
+2026-08-17 15:55:07.789 [main] INFO  c.i.automation.InMotionHostingTest - Domain added to cart: myautomationtest123.com
+2026-08-17 15:55:22.945 [main] ERROR c.i.automation.InMotionHostingTest - Timeout verifying cart persistence: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013e49a0@2cfa2c4f (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65439}, goog:processID: 20668, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65439/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 71ba5927e1082f4e3d38f3721a19ddaf
+2026-08-17 15:55:23.175 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-55-23_06_FAILED_persistence_timeout.png
+2026-08-17 15:55:23.183 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:55:23.528 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:55:23.529 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:55:23.662 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:55:25.528 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:55:25.529 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 7: Remove Domain from Cart ---
+2026-08-17 15:55:33.582 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:55:41.796 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:56:41.864 [main] INFO  c.i.automation.InMotionHostingTest - Domain searched: myautomationtest123.com
+2026-08-17 15:56:41.873 [main] INFO  c.i.automation.InMotionHostingTest - Domain added to cart: myautomationtest123.com
+2026-08-17 15:56:57.142 [main] ERROR c.i.automation.InMotionHostingTest - Requirement 7 failed: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013e49a0@e111c7c (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49225}, goog:processID: 15340, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49225/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: e953a437593622a42eb55d8329835084
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.inmotionhosting.automation.pages.CartPage$$Lambda$1061/0x00000008013e49a0@e111c7c (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49225}, goog:processID: 15340, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49225/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: e953a437593622a42eb55d8329835084
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at com.inmotionhosting.automation.pages.CartPage.waitForCartOrCheckoutState(CartPage.java:35)
+	at com.inmotionhosting.automation.pages.CartPage.<init>(CartPage.java:30)
+	at com.inmotionhosting.automation.InMotionHostingTest.testRemoveDomainFromCart(InMotionHostingTest.java:374)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:107)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:88)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:67)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:52)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:53)
+	at com.intellij.junit5.JUnit5TestRunnerHelper.execute(JUnit5TestRunnerHelper.java:134)
+	at com.intellij.junit5.JUnit5IdeaTestRunner.startRunnerWithArgs(JUnit5IdeaTestRunner.java:70)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:226)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:62)
+2026-08-17 15:56:57.394 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-56-57_07_FAILED_domain_removal.png
+2026-08-17 15:56:57.395 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:56:57.748 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:56:57.749 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:56:57.765 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:56:58.892 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:56:58.893 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 8: Update Hosting Plan in Cart ---
+2026-08-17 15:58:11.110 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:58:13.003 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:58:13.006 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 1: Open Website and Verify Page Title ---
+2026-08-17 15:58:18.258 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:58:18.397 [main] INFO  c.i.automation.InMotionHostingTest - Page Title: Best Web Hosting, VPS, Dedicated Servers for Business 2026 | InMotion Hosting
+2026-08-17 15:58:18.444 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Domain navigation entry found in top menu
+2026-08-17 15:58:19.057 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-58-19_01_homepage_loaded.png
+2026-08-17 15:58:19.061 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:58:19.332 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:58:19.333 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:58:41.348 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:58:43.185 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:58:43.189 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 2: Navigate to Domain Search Page ---
+2026-08-17 15:58:48.431 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:58:51.271 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:58:51.272 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Domain search page loaded successfully
+2026-08-17 15:58:51.710 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_15-58-51_02_domain_search_page_loaded.png
+2026-08-17 15:58:51.714 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:58:52.007 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:58:52.008 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 15:59:03.432 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 15:59:05.319 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 15:59:05.323 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 3: Search for Domain: myautomationtest123.com ---
+2026-08-17 15:59:10.470 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 15:59:13.130 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 15:59:25.255 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 15:59:25.616 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 15:59:25.616 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 16:01:03.115 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 16:01:05.045 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 16:01:05.049 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 3: Search for Domain: myautomationtest123.com ---
+2026-08-17 16:01:10.451 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 16:01:14.418 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 16:01:28.857 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 16:01:29.455 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 16:01:29.456 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 16:02:29.320 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 16:02:31.154 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 16:02:31.159 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 3: Search for Domain: myautomationtest123.com ---
+2026-08-17 16:02:36.050 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 16:02:38.929 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 16:03:06.216 [main] ERROR c.i.automation.InMotionHostingTest - Timeout during domain search: Expected condition failed: waiting for com.inmotionhosting.automation.pages.DomainSearchPage$$Lambda$1073/0x00000008013e4870@6e1b9411 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50116}, goog:processID: 15160, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50116/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 102cd690157ee1292bfe22edc1f215ed
+2026-08-17 16:03:06.731 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_16-03-06_03_FAILED_search_timeout.png
+2026-08-17 16:03:06.738 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 16:03:07.100 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 16:03:07.101 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 16:03:27.859 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 16:03:29.715 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 16:03:29.718 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 4: Add Domain to Cart ---
+2026-08-17 16:03:34.778 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 16:03:38.038 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 16:04:04.942 [main] ERROR c.i.automation.InMotionHostingTest - Timeout adding domain to cart: Expected condition failed: waiting for com.inmotionhosting.automation.pages.DomainSearchPage$$Lambda$1073/0x00000008013e39d0@6e1b9411 (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '20.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.138, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\Users\Lenovo\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50285}, goog:processID: 19412, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50285/devtoo..., se:cdpVersion: 151.0.7922.138, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 423522878c8c2dc24b6ada8a5efb8e7e
+2026-08-17 16:04:05.454 [main] INFO  c.i.automation.InMotionHostingTest - ✓ Screenshot saved: test-screenshots/2026-08-17_16-04-05_04_FAILED_add_domain_timeout.png
+2026-08-17 16:04:05.461 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 16:04:05.805 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 16:04:05.806 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 16:04:26.924 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 16:04:28.762 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 16:04:28.765 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 5: Add Hosting Plan (Power Plan) to Cart ---
+2026-08-17 16:04:34.552 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 16:04:38.529 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 16:04:58.051 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 16:04:58.375 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 16:04:58.375 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+
+2026-08-17 16:05:10.797 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST SETUP STARTED ==========
+2026-08-17 16:05:12.626 [main] INFO  c.i.automation.InMotionHostingTest - Browser maximized and WebDriver initialized
+2026-08-17 16:05:12.629 [main] INFO  c.i.automation.InMotionHostingTest - --- TEST 5: Add Hosting Plan (Power Plan) to Cart ---
+2026-08-17 16:05:17.788 [main] INFO  c.i.automation.InMotionHostingTest - Cookie consent accepted
+2026-08-17 16:05:20.591 [main] INFO  c.i.automation.InMotionHostingTest - Navigated to domain search page
+2026-08-17 16:05:33.164 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP STARTED ==========
+2026-08-17 16:05:33.373 [main] INFO  c.i.automation.InMotionHostingTest - Browser closed successfully
+2026-08-17 16:05:33.373 [main] INFO  c.i.automation.InMotionHostingTest - ========== TEST CLEANUP COMPLETED ==========
+

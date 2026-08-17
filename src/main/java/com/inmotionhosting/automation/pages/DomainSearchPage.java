@@ -45,16 +45,22 @@ public class DomainSearchPage {
 
     private List<WebElement> findDomainElements(String domainName) {
         return driver.findElements(By.xpath(
-                "//*[self::h1 or self::h2 or self::h3 or self::p or self::span or self::div or self::strong]"
-                        + "[normalize-space(.)='" + domainName + "']"));
+                "//*[normalize-space(.)='" + domainName + "']"
+                        + " | //*[@value='" + domainName + "']"));
     }
 
     public String getDisplayedDomain(String domainName) {
-        WebElement domain = wait.until(driver -> {
-            List<WebElement> matches = findDomainElements(domainName);
-            return matches.isEmpty() ? null : matches.get(0);
+        return wait.until(driver -> {
+            for (WebElement domain : findDomainElements(domainName)) {
+                if (!domain.isDisplayed()) continue;
+                String value = domain.getAttribute("value");
+                String displayed = value == null || value.isBlank()
+                        ? domain.getText().trim()
+                        : value.trim();
+                if (domainName.equalsIgnoreCase(displayed)) return displayed;
+            }
+            return null;
         });
-        return domain.getText().trim();
     }
 
     public boolean isDomainAvailable() {
@@ -63,6 +69,20 @@ public class DomainSearchPage {
             List<WebElement> matches = findDomainElements(domain);
             return matches.isEmpty() ? null : matches.get(0);
         });
+
+        // The current live flow represents an available search by redirecting
+        // directly to checkout. Do not infer availability from broad ancestor
+        // text on that page; checkout contains unrelated product copy.
+        if (driver.getCurrentUrl().contains("central.inmotionhosting.com/amp/checkout")) {
+            return driver.findElements(By.xpath(
+                    "//*[self::p or self::span or self::div or self::strong or self::label]"
+                            + "[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
+                            + "'abcdefghijklmnopqrstuvwxyz'), 'unavailable') "
+                            + "or contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
+                            + "'abcdefghijklmnopqrstuvwxyz'), 'taken')]")).stream()
+                    .noneMatch(WebElement::isDisplayed);
+        }
+
         List<WebElement> stateScopes = domainElement.findElements(By.xpath(
                 "ancestor::*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
                         + "'abcdefghijklmnopqrstuvwxyz'), 'available') "
@@ -73,16 +93,6 @@ public class DomainSearchPage {
         if (!stateScopes.isEmpty()) {
             String text = stateScopes.get(0).getText().toLowerCase();
             return text.contains("available") && !text.contains("unavailable") && !text.contains("taken");
-        }
-
-        // The current live site may submit an available domain directly to checkout.
-        // In that flow the exact domain registration row is the result representation.
-        if (driver.getCurrentUrl().contains("central.inmotionhosting.com/amp/checkout")) {
-            return driver.findElements(By.xpath(
-                    "//*[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
-                            + "'abcdefghijklmnopqrstuvwxyz'), 'unavailable') "
-                            + "or contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
-                            + "'abcdefghijklmnopqrstuvwxyz'), 'taken')]")).isEmpty();
         }
         return false;
     }
