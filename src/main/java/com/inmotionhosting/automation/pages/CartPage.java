@@ -1,279 +1,131 @@
 package com.inmotionhosting.automation.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.util.Locale;
 
-/**
- * Page Object Model for Cart Page
- *
- * This class encapsulates all page elements and actions for cart functionality
- */
+/** Page object for the live checkout order summary (the site's cart representation). */
 public class CartPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
-    private static final Logger logger = LoggerFactory.getLogger(CartPage.class);
-    private WebDriver driver;
-    private WebDriverWait wait;
-    private static final long WAIT_TIMEOUT = 15;
-
-    // Page Elements
-    @FindBy(xpath = "//div[contains(@class, 'cart-item') or contains(@class, 'product')]")
-    private List<WebElement> cartItems;
-
-    @FindBy(xpath = "//button[contains(@class, 'remove') or contains(text(), 'Remove') or contains(text(), 'Delete')]")
-    private List<WebElement> removeButtons;
-
-    @FindBy(xpath = "//*[contains(@class, 'total') or contains(text(), 'Total')]")
-    private WebElement totalPrice;
-
-    @FindBy(xpath = "//a[contains(text(), 'Domains')]")
-    private WebElement domainsTab;
-
-    @FindBy(xpath = "//a[contains(text(), 'Web Hosting')]")
-    private WebElement webHostingTab;
-
-    // Constructor
     public CartPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT));
-        PageFactory.initElements(driver, this);
-        waitForPageLoad();
-        logger.info("CartPage initialized");
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
+                "//*[self::h1 or self::h2 or self::h3][normalize-space(.)='Order Summary']")));
     }
 
-    /**
-     * Wait for cart page to load
-     */
-    private void waitForPageLoad() {
-        logger.info("Waiting for Cart page to load...");
-        try {
-            wait.until(ExpectedConditions.presenceOfElementLocated(
-                    By.xpath("//div[contains(@class, 'cart')]")
-            ));
-            logger.info("✓ Cart page loaded");
-        } catch (Exception e) {
-            logger.warn("Timeout waiting for cart page: " + e.getMessage());
-        }
+    private WebElement summary() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
+                "//*[normalize-space(.)='Order Summary']"
+                        + "/ancestor::*[.//*[normalize-space(.)='Total']][1]")));
     }
 
-    /**
-     * Check if cart is empty
-     */
-    public boolean isCartEmpty() {
-        try {
-            cartItems = driver.findElements(By.xpath("//div[contains(@class, 'cart-item')]"));
-            boolean isEmpty = cartItems.isEmpty();
-            logger.info("Cart empty check: " + (isEmpty ? "EMPTY" : "NOT EMPTY"));
-            return isEmpty;
-        } catch (Exception e) {
-            logger.error("Error checking if cart is empty: " + e.getMessage());
-            return true;
-        }
+    public boolean isDomainPresent(String domainName) {
+        String expected = domainName.trim().toLowerCase(Locale.ROOT);
+        wait.until(d -> findExactVisibleText(expected));
+        return true;
     }
 
-    /**
-     * Get number of items in cart
-     */
-    public int getCartItemCount() {
-        try {
-            cartItems = driver.findElements(By.xpath("//div[contains(@class, 'cart-item') or contains(@class, 'product')]"));
-            int count = cartItems.size();
-            logger.info("Cart item count: " + count);
-            return count;
-        } catch (Exception e) {
-            logger.error("Error getting cart item count: " + e.getMessage());
-            return 0;
-        }
+    public boolean isDomainInCart(String domainName) { return isDomainPresent(domainName); }
+
+    public boolean isHostingPlanPresent(String planName) {
+        wait.until(d -> findPlanItem(planName) != null);
+        return true;
     }
 
-    /**
-     * Verify domain is in cart
-     */
-    public boolean isDomainInCart(String domainName) {
-        try {
-            wait.until(ExpectedConditions.presenceOfElementLocated(
-                    By.xpath("//*[contains(text(), '" + domainName + "')]")
-            ));
-            logger.info("✓ Domain found in cart: " + domainName);
-            return true;
-        } catch (Exception e) {
-            logger.error("Domain not found in cart: " + domainName + " - " + e.getMessage());
-            return false;
-        }
-    }
+    public boolean isHostingPlanInCart(String planName) { return isHostingPlanPresent(planName); }
 
-    /**
-     * Verify hosting plan is in cart
-     */
-    public boolean isHostingPlanInCart(String planName) {
-        try {
-            wait.until(ExpectedConditions.presenceOfElementLocated(
-                    By.xpath("//*[contains(text(), '" + planName + "')]")
-            ));
-            logger.info("✓ Hosting plan found in cart: " + planName);
-            return true;
-        } catch (Exception e) {
-            logger.error("Hosting plan not found in cart: " + planName + " - " + e.getMessage());
-            return false;
-        }
-    }
-
-    /**
-     * Get item price from cart
-     */
     public String getItemPrice(String itemName) {
-        try {
-            WebElement item = driver.findElement(By.xpath("//*[contains(text(), '" + itemName + "')]"));
-            WebElement priceElement = item.findElement(By.xpath(".//*[contains(text(), '$')]"));
-            String price = priceElement.getText();
-            logger.info("Price for " + itemName + ": " + price);
-            return price;
-        } catch (Exception e) {
-            logger.error("Failed to get price for item: " + itemName + " - " + e.getMessage());
-            return null;
+        WebElement item = findPlanItem(itemName);
+        if (item == null) {
+            String expected = itemName.trim().toLowerCase(Locale.ROOT);
+            item = wait.until(d -> findExactVisibleElement(expected));
         }
+        WebElement row = item.findElement(By.xpath(
+                "ancestor::*[.//*[contains(normalize-space(.), '$')]][1]"));
+        List<WebElement> prices = row.findElements(By.xpath(
+                ".//*[contains(normalize-space(.), '$') and not(ancestor::del) and not(ancestor::s)]"));
+        if (prices.isEmpty()) {
+            throw new IllegalStateException("No current price found for order item: " + itemName);
+        }
+        return prices.get(prices.size() - 1).getText().trim();
     }
 
-    /**
-     * Get total cart price
-     */
     public String getTotalPrice() {
-        try {
-            wait.until(ExpectedConditions.visibilityOf(totalPrice));
-            String total = totalPrice.getText();
-            logger.info("Total price: " + total);
-            return total;
-        } catch (Exception e) {
-            logger.warn("Failed to get total price: " + e.getMessage());
+        return getSummaryPrice("Total", true);
+    }
+
+    public String getSubtotalPrice() {
+        return getSummaryPrice("Subtotal", true);
+    }
+
+    /** Returns the displayed savings value, or null when the checkout has no savings row. */
+    public String getTotalSavingsPrice() {
+        return getSummaryPrice("Total Savings", false);
+    }
+
+    private String getSummaryPrice(String label, boolean required) {
+        List<WebElement> labels = summary().findElements(By.xpath(".//*[normalize-space(.)='" + label + "']"));
+        if (labels.isEmpty()) {
+            if (required) throw new IllegalStateException("Order summary does not expose a " + label + " value");
             return null;
         }
-    }
-
-    /**
-     * Remove item from cart
-     */
-    public void removeItemFromCart(String itemName) throws InterruptedException {
-        logger.info("Attempting to remove item from cart: " + itemName);
-        try {
-            WebElement item = driver.findElement(By.xpath("//*[contains(text(), '" + itemName + "')]"));
-
-            // Scroll to item
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", item);
-            Thread.sleep(500);
-
-            // Find remove button for this item
-            WebElement removeButton = item.findElement(
-                    By.xpath(".//button[contains(@class, 'remove') or contains(text(), 'Remove') or contains(text(), 'Delete') or contains(text(), 'X')]")
-            );
-
-            removeButton.click();
-            logger.info("Clicked remove button for: " + itemName);
-            Thread.sleep(1500);
-            logger.info("✓ Item removed: " + itemName);
-
-        } catch (Exception e) {
-            logger.error("Failed to remove item: " + itemName + " - " + e.getMessage());
-            throw new RuntimeException("Failed to remove item from cart", e);
+        List<WebElement> prices = labels.get(0).findElements(By.xpath(
+                "following::*[contains(normalize-space(.), '$')][1]"));
+        if (prices.isEmpty()) {
+            if (required) throw new IllegalStateException("Order summary does not expose a price for " + label);
+            return null;
         }
+        return prices.get(0).getText().trim();
     }
 
-    /**
-     * Remove item by index
-     */
-    public void removeItemByIndex(int index) throws InterruptedException {
-        logger.info("Attempting to remove item at index: " + index);
-        try {
-            removeButtons = driver.findElements(
-                    By.xpath("//button[contains(@class, 'remove') or contains(text(), 'Remove') or contains(text(), 'Delete')]")
-            );
+    private boolean findExactVisibleText(String expected) {
+        return findExactVisibleElement(expected) != null;
+    }
 
-            if (index < removeButtons.size()) {
-                removeButtons.get(index).click();
-                logger.info("Clicked remove button at index: " + index);
-                Thread.sleep(1500);
-                logger.info("✓ Item removed at index: " + index);
-            } else {
-                logger.warn("Remove button index out of range: " + index);
+    private WebElement findExactVisibleElement(String expected) {
+        for (WebElement element : summary().findElements(By.xpath(".//*"))) {
+            if (element.isDisplayed() && element.getText().trim().toLowerCase(Locale.ROOT).equals(expected)) {
+                return element;
             }
-        } catch (Exception e) {
-            logger.error("Failed to remove item at index: " + index + " - " + e.getMessage());
-            throw new RuntimeException("Failed to remove item from cart", e);
         }
+        return null;
     }
 
-    /**
-     * Refresh cart page
-     */
-    public void refreshCart() throws InterruptedException {
-        logger.info("Refreshing cart page");
-        driver.navigate().refresh();
-        Thread.sleep(2000);
-        logger.info("✓ Cart page refreshed");
+    /** Finds the intended Power item, allowing only the site's Power/Power Plan/Power Hosting wording. */
+    private WebElement findPlanItem(String planName) {
+        String expected = planName.toLowerCase(Locale.ROOT).replace(" plan", "").trim();
+        for (WebElement element : summary().findElements(By.xpath(".//*"))) {
+            String text = element.getText().trim().toLowerCase(Locale.ROOT);
+            boolean intendedPower = expected.equals("power")
+                    && (text.equals("power") || text.equals("power plan") || text.equals("power hosting"));
+            if (element.isDisplayed() && (intendedPower || text.equals(planName.toLowerCase(Locale.ROOT)))) {
+                return element;
+            }
+        }
+        return null;
     }
 
-    /**
-     * Navigate to Web Hosting page
-     */
-    public WebHostingPage navigateToWebHosting() {
-        logger.info("Navigating to Web Hosting page");
-        wait.until(ExpectedConditions.elementToBeClickable(webHostingTab));
-        webHostingTab.click();
-        return new WebHostingPage(driver);
-    }
-
-    /**
-     * Navigate to Domains page
-     */
-    public void navigateToDomains() {
-        logger.info("Navigating to Domains page");
-        wait.until(ExpectedConditions.elementToBeClickable(domainsTab));
-        domainsTab.click();
-    }
-
-    /**
-     * Get all cart item text content
-     */
+    // Compatibility methods used by the older assessment flows.
+    public boolean isCartEmpty() { return getCartItemCount() == 0; }
+    public int getCartItemCount() { return summary().findElements(By.xpath(".//*[contains(normalize-space(.), '$')]")).size(); }
+    public void removeItemFromCart(String itemName) { throw new UnsupportedOperationException("Removal is not exposed in the live checkout summary"); }
+    public void removeItemByIndex(int index) { throw new UnsupportedOperationException("Removal is not exposed in the live checkout summary"); }
+    public void refreshCart() { driver.navigate().refresh(); new CartPage(driver); }
+    public WebHostingPage navigateToWebHosting() { return new WebHostingPage(driver); }
+    public void navigateToDomains() { driver.navigate().to("https://www.inmotionhosting.com/domains"); }
     public List<String> getAllCartItemTexts() {
-        logger.info("Getting all cart item texts");
-        try {
-            cartItems = driver.findElements(By.xpath("//div[contains(@class, 'cart-item') or contains(@class, 'product')]"));
-            java.util.List<String> itemTexts = new java.util.ArrayList<>();
-            for (WebElement item : cartItems) {
-                itemTexts.add(item.getText());
-            }
-            logger.info("Cart items: " + itemTexts.size());
-            return itemTexts;
-        } catch (Exception e) {
-            logger.error("Failed to get cart item texts: " + e.getMessage());
-            return new java.util.ArrayList<>();
-        }
+        List<String> values = new ArrayList<>();
+        for (WebElement e : summary().findElements(By.xpath(".//*[contains(normalize-space(.), '$')]"))) values.add(e.getText());
+        return values;
     }
-
-    /**
-     * Update quantity of an item (if supported)
-     */
-    public void updateItemQuantity(String itemName, int quantity) throws InterruptedException {
-        logger.info("Updating quantity for item: " + itemName + " to: " + quantity);
-        try {
-            WebElement item = driver.findElement(By.xpath("//*[contains(text(), '" + itemName + "')]"));
-            WebElement quantityInput = item.findElement(By.xpath(".//input[@type='number' or @class='quantity']"));
-
-            quantityInput.clear();
-            quantityInput.sendKeys(String.valueOf(quantity));
-            Thread.sleep(1000);
-            logger.info("✓ Quantity updated");
-
-        } catch (Exception e) {
-            logger.warn("Failed to update quantity: " + e.getMessage());
-        }
-    }
+    public void updateItemQuantity(String itemName, int quantity) { throw new UnsupportedOperationException("Quantity is not exposed in the live checkout summary"); }
 }

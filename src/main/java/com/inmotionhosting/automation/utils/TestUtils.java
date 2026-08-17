@@ -13,6 +13,9 @@ import java.io.File;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.math.BigDecimal;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,6 +34,20 @@ public class TestUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(TestUtils.class);
     private static final String SCREENSHOT_DIR = "test-screenshots/";
+    private static final Pattern MONEY_PATTERN = Pattern.compile(
+            "(?<!\\d)(\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)(?!\\d)");
+
+    /** Converts displayed currency text such as "$19.99/year" to 19.99. */
+    public static BigDecimal normalizePrice(String displayedPrice) {
+        if (displayedPrice == null || displayedPrice.isBlank()) {
+            throw new IllegalArgumentException("Price text must not be empty");
+        }
+        Matcher matcher = MONEY_PATTERN.matcher(displayedPrice);
+        if (!matcher.find()) {
+            throw new IllegalArgumentException("No monetary value found in: " + displayedPrice);
+        }
+        return new BigDecimal(matcher.group(1).replace(",", ""));
+    }
 
     /**
      * Take screenshot and save with timestamp
